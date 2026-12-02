@@ -29,7 +29,7 @@ public class VirtualPet {
     public void feed() {
         if (!dead) {
             hunger -= 3;
-            happiness--;
+            happiness-=4;
         }
         if (hunger < 0) {
             hunger = 0;
@@ -63,14 +63,18 @@ public class VirtualPet {
 
     public String isDead() {
         if (hunger == 10)
-            return "death by hunger";
+            return " dead by hunger";
         else if (happiness == 0)
-            return "death by unhappiness(sudoku)";
+            return " dead by unhappiness";
+        else if (hunger == 0) 
+            return " dead by overfeeding";
+        else if(hunger == 10 && happiness == 0 || hunger == 0 && happiness == 0)
+            return " everything";
         else
-            return "alive";
+            return " alive";
     }
 
     public String toString() {
-        return name + " (hunger " + hunger + ", happiness " + happiness + "), dead? " + isDead();
+        return name + " (hunger " + hunger + ", happiness " + happiness + "), " + name + isDead();
     }
 }
