@@ -63,15 +63,15 @@ public class VirtualPet {
 
     public String isDead() {
         if (hunger == 10)
-            return " dead by hunger";
+            return " is dead by hunger";
         else if (happiness == 0)
-            return " dead by unhappiness";
+            return " is dead by unhappiness";
         else if (hunger == 0) 
-            return " dead by overfeeding";
+            return " is dead by overfeeding";
         else if(hunger == 10 && happiness == 0 || hunger == 0 && happiness == 0)
-            return " everything";
+            return " is dead by everything";
         else
-            return " alive";
+            return " is alive";
     }
 
     public String toString() {
